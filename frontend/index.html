@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JuriBot - AI Legal Document Translator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                    <h1>JuriBot</h1>
+                </div>
+                <p class="tagline">AI-Powered Legal Document Translator</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <h2>Upload Your Legal Document</h2>
+                    <p>Get instant analysis of contracts, agreements, and legal documents in plain English</p>
+                    
+                    <div class="upload-options">
+                        <div class="upload-option">
+                            <h3><i class="fas fa-file-upload"></i> Upload File</h3>
+                            <form id="uploadForm" enctype="multipart/form-data">
+                                <div class="file-input-wrapper">
+                                    <input type="file" id="fileInput" name="file" accept=".pdf,.txt,.docx" required>
+                                    <label for="fileInput" class="file-input-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span>Choose a file or drag it here</span>
+                                        <small>Supports PDF, TXT, DOC, DOCX (Max 16MB)</small>
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Analyze Document
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="upload-divider">
+                            <span>OR</span>
+                        </div>
+
+                        <div class="upload-option">
+                            <h3><i class="fas fa-paste"></i> Paste Text</h3>
+                            <form id="textForm">
+                                <textarea id="textInput" placeholder="Paste your legal document text here..." required></textarea>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Analyze Text
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-spinner">
+                        <i class="fas fa-balance-scale fa-spin"></i>
+                    </div>
+                    <h3>Analyzing Your Document</h3>
+                    <p>Our AI is reading through your legal document and identifying key information...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Document Analysis Results</h2>
+                    <button class="btn btn-secondary" onclick="resetApp()">
+                        <i class="fas fa-arrow-left"></i> Analyze Another Document
+                    </button>
+                </div>
+
+                <div class="results-grid">
+                    <!-- Summary Card -->
+                    <div class="result-card summary-card">
+                        <div class="card-header">
+                            <i class="fas fa-file-alt"></i>
+                            <h3>Document Summary</h3>
+                        </div>
+                        <div class="card-content">
+                            <p id="summaryText"></p>
+                        </div>
+                    </div>
+
+                    <!-- Risks Card -->
+                    <div class="result-card risks-card">
+                        <div class="card-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Risks & Red Flags</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="risksList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Terms Card -->
+                    <div class="result-card terms-card">
+                        <div class="card-header">
+                            <i class="fas fa-list-check"></i>
+                            <h3>Key Terms & Conditions</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="termsList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations Card -->
+                    <div class="result-card recommendations-card">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Recommendations</h3>
+                        </div>
+                        <div class="card-content">
+                            <ul id="recommendationsList"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Features -->
+                <div class="interactive-features">
+                    <!-- Question Section -->
+                    <div class="feature-card">
+                        <h3><i class="fas fa-question-circle"></i> Ask Questions</h3>
+                        <p>Have a specific question about your document? Ask our AI!</p>
+                        <form id="questionForm">
+                            <div class="input-group">
+                                <input type="text" id="questionInput" placeholder="e.g., What happens if I'm late on a payment?" required>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Ask
+                                </button>
+                            </div>
+                        </form>
+                        <div id="questionAnswer" class="answer-box" style="display: none;">
+                            <h4>Answer:</h4>
+                            <p id="answerText"></p>
+                        </div>
+                    </div>
+
+                    <!-- Clause Explanation Section -->
+                    <div class="feature-card">
+                        <h3><i class="fas fa-gavel"></i> Explain a Clause</h3>
+                        <p>Select and explain any specific clause from your document</p>
+                        <form id="clauseForm">
+                            <div class="input-group">
+                                <textarea id="clauseInput" placeholder="Paste the specific clause you want explained..." required></textarea>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-search"></i> Explain
+                                </button>
+                            </div>
+                        </form>
+                        <div id="clauseExplanation" class="answer-box" style="display: none;">
+                            <h4>Explanation:</h4>
+                            <div id="explanationText"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-card">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button class="btn btn-primary" onclick="resetApp()">Try Again</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 JuriBot. Empowering people to understand legal documents.</p>
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This tool provides general information only and is not a substitute for professional legal advice. 
+                Always consult with a qualified attorney for legal matters.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
