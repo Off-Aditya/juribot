@@ -4,7 +4,7 @@ This is the backend API for the JuryBot legal document translator application.
 
 ## Features
 
-- **Document Analysis**: Upload and analyze legal documents using Google Cloud AI
+- **Document Analysis**: Upload and analyze legal documents using OpenRouter AI
 - **Text Analysis**: Analyze pasted legal text
 - **Question Answering**: Ask specific questions about documents
 - **Clause Explanation**: Get detailed explanations of specific clauses
@@ -30,11 +30,14 @@ This is the backend API for the JuryBot legal document translator application.
    pip install -r requirements.txt
    ```
 
-2. Create a `.env` file with your Google Cloud API key:
+2. Create a `.env` file with your OpenRouter API key:
    ```
-   GOOGLE_API_KEY=your-api-key-here
+   OPENROUTER_API_KEY=your-api-key-here
    SECRET_KEY=your-secret-key-here
    DEBUG=True
+   MODEL_NAME=openai/gpt-oss-20b:free
+   MAX_TOKENS=4000
+   TEMPERATURE=0.3
    ```
 
 3. Run the server:
@@ -51,7 +54,7 @@ The API will be available at `http://localhost:5000`
 POST /api/upload
 Content-Type: multipart/form-data
 
-file: [PDF, TXT, DOC, DOCX file]
+file: [PDF, TXT, DOCX file]
 ```
 
 ### Analyze Text
@@ -134,3 +137,13 @@ For production deployment:
 1. Set `DEBUG=False` in your `.env` file
 2. Use a production WSGI server like Gunicorn
 3. Configure proper CORS origins for your domain
+
+## AI Provider
+
+This backend uses OpenRouter as the AI provider, which gives access to various AI models including:
+- OpenAI GPT models
+- Anthropic Claude models
+- Google Gemini models
+- And many others
+
+You can change the model by updating the `MODEL_NAME` in your `.env` file.

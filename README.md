@@ -6,7 +6,7 @@ An AI-powered tool that translates complex legal documents into simple, easy-to-
 Legal documents are written in specialized jargon that creates information asymmetry, putting individuals at a disadvantage when signing contracts, agreements, and terms of service.
 
 ## 🚀 The Solution
-JuryBot uses Google Cloud's Generative AI to:
+JuryBot uses AI to:
 - Provide simple summaries of legal documents
 - Explain complex clauses in plain language
 - Identify risks and red flags
@@ -18,7 +18,7 @@ This project is structured as a **two-part application**:
 
 ### Backend (Python Flask API)
 - **Location**: `backend/` directory
-- **Technology**: Python Flask with Google Cloud AI
+- **Technology**: Python Flask with OpenRouter AI (OpenAI-compatible API)
 - **Purpose**: Handles document processing, AI analysis, and API endpoints
 - **Port**: 5000
 
@@ -28,6 +28,23 @@ This project is structured as a **two-part application**:
 - **Purpose**: User interface and client-side functionality
 - **Port**: 8080 (or any web server)
 
+## 🛠️ Technology Stack
+
+### Backend Technologies
+- **Flask**: Web framework for API development
+- **OpenAI**: Python client for AI model interactions
+- **OpenRouter**: AI model provider (supports multiple AI services)
+- **PyPDF2**: PDF text extraction
+- **python-docx**: DOCX file processing
+- **flask-cors**: Cross-origin resource sharing
+
+### Frontend Technologies
+- **HTML5**: Semantic markup
+- **CSS3**: Modern styling with Flexbox and Grid
+- **Vanilla JavaScript**: No frameworks, pure JavaScript
+- **Font Awesome**: Icons
+- **Google Fonts**: Inter font family
+
 ## 📁 Project Structure
 
 ```
@@ -36,6 +53,8 @@ JuryBot/
 │   ├── app.py                 # Main Flask application
 │   ├── config.py              # Configuration settings
 │   ├── requirements.txt       # Python dependencies
+│   ├── secret.py              # Secret configuration (if exists)
+│   ├── uploads/               # Temporary file storage
 │   └── README.md              # Backend documentation
 ├── frontend/                   # Static web application
 │   ├── index.html             # Main HTML file
@@ -44,7 +63,8 @@ JuryBot/
 │   ├── js/
 │   │   └── app.js             # Frontend logic
 │   └── README.md              # Frontend documentation
-├── sample_contract.txt         # Test document
+├── quick_start.py             # Automated setup script
+├── start.py                   # Alternative startup script
 ├── SETUP.md                   # Detailed setup guide
 └── README.md                  # This file
 ```
@@ -60,16 +80,29 @@ python quick_start.py
 
 This script will:
 - Check your Python version
-- Verify your environment configuration
+- Create a virtual environment
 - Install required dependencies
+- Verify your environment configuration
 - Start both backend and frontend servers
 - Open the application in your browser
 
-### Option 2: Manual Setup
+### Option 2: Semi-Automated Setup
+Use the provided scripts for easier startup:
+
+```bash
+# Terminal 1: Start backend
+cd backend
+python app.py
+
+# Terminal 2: Start frontend
+python start.py
+```
+
+### Option 3: Manual Setup
 
 #### Prerequisites
 - Python 3.8+
-- Google Cloud account with Generative AI API enabled
+- OpenRouter API key (or Google Cloud API key)
 - Web browser
 
 #### Step 1: Backend Setup
@@ -81,7 +114,7 @@ cd backend
 pip install -r requirements.txt
 
 # Create .env file with your API key
-echo "GOOGLE_API_KEY=your-api-key-here" > .env
+echo "OPENROUTER_API_KEY=your-api-key-here" > .env
 echo "SECRET_KEY=your-secret-key-here" >> .env
 echo "DEBUG=True" >> .env
 
@@ -91,29 +124,32 @@ python app.py
 
 #### Step 2: Frontend Setup
 ```bash
-# From the project root directory:
-python serve_frontend.py
+# Option A: Using the provided start script (recommended)
+python start.py
+
+# Option B: Manual server
+cd frontend
+python -m http.server 8080
 ```
 
 #### Step 3: Access the Application
 - **Frontend**: Open `http://localhost:8080` in your browser
 - **Backend API**: Available at `http://localhost:5000/api`
 
-### Troubleshooting
-If you encounter issues, run the troubleshooting script:
-```bash
-python troubleshoot.py
-```
-
 ## 🔧 Configuration
 
 ### Backend Configuration
 Create a `.env` file in the `backend/` directory:
 ```env
-GOOGLE_API_KEY=your-google-cloud-api-key
+OPENROUTER_API_KEY=your-openrouter-api-key
 SECRET_KEY=your-secret-key-here
 DEBUG=True
+MODEL_NAME=openai/gpt-oss-20b:free
+MAX_TOKENS=4000
+TEMPERATURE=0.3
 ```
+
+**Note**: The application now uses OpenRouter as the primary AI provider, which provides access to various AI models including OpenAI-compatible APIs.
 
 ### Frontend Configuration
 Update the API URL in `frontend/js/app.js` if needed:
@@ -124,7 +160,7 @@ const API_BASE_URL = 'http://localhost:5000/api';
 ## 📋 Features
 
 ### Core Functionality
-- **Document Upload**: Support for PDF, TXT, DOC, DOCX files
+- **Document Upload**: Support for PDF, TXT, DOCX files
 - **Text Analysis**: Direct text input for quick analysis
 - **Smart Summaries**: AI-generated plain-language summaries
 - **Risk Detection**: Automatic identification of concerning clauses
@@ -174,7 +210,7 @@ python -m http.server 8080
 ## 🔒 Security & Privacy
 
 - **No Data Storage**: Documents are processed in memory only
-- **Secure API Calls**: Direct communication with Google Cloud
+- **Secure API Calls**: Direct communication with AI providers
 - **Environment Variables**: API keys stored securely
 - **File Validation**: Type and size restrictions
 - **CORS Configuration**: Proper cross-origin resource sharing
