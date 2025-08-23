@@ -3,22 +3,19 @@
 ## Prerequisites
 
 1. **Python 3.8 or higher** - Download from [python.org](https://python.org)
-2. **Google Cloud Account** - Sign up at [cloud.google.com](https://cloud.google.com)
-3. **Google Cloud API Key** - You'll need to enable the Generative AI API
+2. **OpenRouter Account** - Sign up at [openrouter.ai](https://openrouter.ai)
+3. **OpenRouter API Key** - You'll need to get an API key from OpenRouter
 4. **Web Browser** - Any modern browser (Chrome, Firefox, Safari, Edge)
 
-## Step 1: Get Your Google Cloud API Key
+## Step 1: Get Your OpenRouter API Key
 
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select an existing one
-3. Enable the **Generative AI API**:
-   - Go to "APIs & Services" > "Library"
-   - Search for "Generative AI API"
-   - Click "Enable"
-4. Create an API key:
-   - Go to "APIs & Services" > "Credentials"
-   - Click "Create Credentials" > "API Key"
-   - Copy the generated API key
+1. Go to [OpenRouter](https://openrouter.ai/)
+2. Sign up for a free account
+3. Navigate to your API keys section
+4. Create a new API key
+5. Copy the generated API key
+
+**Note**: OpenRouter provides access to various AI models including OpenAI GPT, Anthropic Claude, Google Gemini, and many others. You can choose different models by updating the `MODEL_NAME` in your configuration.
 
 ## Step 2: Backend Setup
 
@@ -36,21 +33,27 @@ Create a `.env` file in the `backend/` directory:
 
 **On Windows:**
 ```bash
-echo GOOGLE_API_KEY=your-api-key-here > .env
+echo OPENROUTER_API_KEY=your-api-key-here > .env
 echo SECRET_KEY=your-secret-key-here >> .env
 echo DEBUG=True >> .env
+echo MODEL_NAME=openai/gpt-oss-20b:free >> .env
+echo MAX_TOKENS=4000 >> .env
+echo TEMPERATURE=0.3 >> .env
 ```
 
 **On macOS/Linux:**
 ```bash
 cat > .env << EOF
-GOOGLE_API_KEY=your-api-key-here
+OPENROUTER_API_KEY=your-api-key-here
 SECRET_KEY=your-secret-key-here
 DEBUG=True
+MODEL_NAME=openai/gpt-oss-20b:free
+MAX_TOKENS=4000
+TEMPERATURE=0.3
 EOF
 ```
 
-Replace `your-api-key-here` with your actual Google Cloud API key.
+Replace `your-api-key-here` with your actual OpenRouter API key.
 
 ### Start Backend Server
 ```bash
@@ -65,7 +68,13 @@ The backend API will be available at: **http://localhost:5000**
 
 ## Step 3: Frontend Setup
 
-### Start Frontend Server
+### Option A: Using the provided start script (Recommended)
+```bash
+# From the project root directory
+python start.py
+```
+
+### Option B: Manual server
 Open a **new terminal window** and run:
 
 ```bash
@@ -118,7 +127,7 @@ pip install -r requirements.txt
 
 **2. "API key not found" error**
 - Make sure your `.env` file exists in the `backend/` directory
-- Check that the API key is valid and has the Generative AI API enabled
+- Check that the API key is valid and has proper permissions
 - Verify the `.env` file format is correct
 
 **3. "Connection refused" error (Frontend)**
@@ -136,15 +145,15 @@ pip install -r requirements.txt
 
 ### File Upload Issues
 
-- Supported file types: PDF, TXT, DOC, DOCX
+- Supported file types: PDF, TXT, DOCX
 - Maximum file size: 16MB
 - Make sure files are not corrupted or password-protected
 
 ### API Rate Limits
 
-Google Cloud has rate limits on API calls. If you hit limits:
+OpenRouter has rate limits on API calls. If you hit limits:
 - Wait a few minutes before making more requests
-- Consider upgrading your Google Cloud plan
+- Consider upgrading your OpenRouter plan
 - Implement caching for repeated requests
 
 ## Development Workflow
@@ -215,7 +224,7 @@ If you encounter issues:
 
 1. **Backend Issues**: Check the Flask server logs in the terminal
 2. **Frontend Issues**: Open browser developer tools (F12) and check the console
-3. **API Issues**: Verify your Google Cloud API key is working
+3. **API Issues**: Verify your OpenRouter API key is working
 4. **Connection Issues**: Ensure both servers are running and ports are correct
 
 For additional help:
