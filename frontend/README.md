@@ -1,6 +1,6 @@
-# JuriBot Frontend
+# JuryBot Frontend
 
-This is the frontend application for the JuriBot legal document translator.
+This is the frontend application for the JuryBot legal document translator.
 
 ## Features
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Quick Start Script for JuriBot
-This script helps you get the JuriBot application running quickly.
+Quick Start Script for JuryBot
+This script helps you get the JuryBot application running quickly.
 """
 
 import os
@@ -168,7 +168,7 @@ def start_frontend():
         return False
 
 def main():
-    print("🚀 JuriBot Quick Start")
+    print("🚀 JuryBot Quick Start")
     print("=" * 50)
     
     # Check prerequisites
@@ -184,7 +184,7 @@ def main():
     if not install_requirements():
         return
     
-    print("\n🎯 Starting JuriBot application...")
+    print("\n🎯 Starting JuryBot application...")
     
     # Start backend
     backend_process = start_backend()
@@ -199,7 +199,7 @@ def main():
         backend_process.terminate()
         return
     
-    print("\n🎉 JuriBot is now running!")
+    print("\n🎉 JuryBot is now running!")
     print("=" * 50)
     print("📱 Frontend: http://localhost:8080")
     print("🔧 Backend API: http://localhost:5000")

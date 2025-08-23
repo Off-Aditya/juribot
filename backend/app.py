@@ -28,7 +28,7 @@ except ImportError as e:
     MAX_TOKENS = 4000
     TEMPERATURE = 0.3
     SITE_URL = 'http://localhost:5000'
-    SITE_NAME = 'JuriBot'
+    SITE_NAME = 'JuryBot'
     DEBUG = True
 
 # Optional DOCX support
@@ -350,7 +350,7 @@ def health_check():
     """Health check endpoint"""
     return jsonify({
         'status': 'healthy',
-        'message': 'JuriBot API is running'
+        'message': 'JuryBot API is running'
     })
 
 

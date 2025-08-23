@@ -1,4 +1,4 @@
-# JuriBot - AI Legal Document Translator
+# JuryBot - AI Legal Document Translator
 
 An AI-powered tool that translates complex legal documents into simple, easy-to-understand language for the average person.
 
@@ -6,7 +6,7 @@ An AI-powered tool that translates complex legal documents into simple, easy-to-
 Legal documents are written in specialized jargon that creates information asymmetry, putting individuals at a disadvantage when signing contracts, agreements, and terms of service.
 
 ## 🚀 The Solution
-JuriBot uses Google Cloud's Generative AI to:
+JuryBot uses Google Cloud's Generative AI to:
 - Provide simple summaries of legal documents
 - Explain complex clauses in plain language
 - Identify risks and red flags
@@ -31,7 +31,7 @@ This project is structured as a **two-part application**:
 ## 📁 Project Structure
 
 ```
-JuriBot/
+JuryBot/
 ├── backend/                    # Python Flask API
 │   ├── app.py                 # Main Flask application
 │   ├── config.py              # Configuration settings

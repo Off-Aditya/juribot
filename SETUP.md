@@ -1,4 +1,4 @@
-# JuriBot Setup Guide
+# JuryBot Setup Guide
 
 ## Prerequisites
 
@@ -81,7 +81,7 @@ The frontend will be available at: **http://localhost:8080**
 ## Step 4: Test the Application
 
 1. Open your web browser and go to `http://localhost:8080`
-2. You should see the JuriBot interface
+2. You should see the JuryBot interface
 3. Try uploading a legal document or pasting some legal text
 4. The AI should analyze the document and provide insights
 

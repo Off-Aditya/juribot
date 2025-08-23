@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Simple HTTP server to serve the JuriBot frontend
+Simple HTTP server to serve the JuryBot frontend
 Run this script to serve the frontend on http://localhost:8080
 """
 
@@ -15,7 +15,7 @@ def main():
     
     if not os.path.exists(frontend_dir):
         print("❌ Frontend directory not found!")
-        print("Make sure you're running this script from the JuriBot project root directory.")
+        print("Make sure you're running this script from the JuryBot project root directory.")
         sys.exit(1)
     
     os.chdir(frontend_dir)
@@ -25,7 +25,7 @@ def main():
     # Check if port is available
     try:
         with socketserver.TCPServer(("", PORT), http.server.SimpleHTTPRequestHandler) as httpd:
-            print(f"🌐 Serving JuriBot frontend at http://localhost:{PORT}")
+            print(f"🌐 Serving JuryBot frontend at http://localhost:{PORT}")
             print("📁 Serving files from:", os.path.abspath(frontend_dir))
             print("🔄 Press Ctrl+C to stop the server")
             print("=" * 50)

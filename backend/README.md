@@ -1,6 +1,6 @@
-# JuriBot Backend API
+# JuryBot Backend API
 
-This is the backend API for the JuriBot legal document translator application.
+This is the backend API for the JuryBot legal document translator application.
 
 ## Features
 
